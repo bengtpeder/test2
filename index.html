@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prov: Entreprenörskap & Företagsekonomi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .question-box { margin-bottom: 25px; padding: 15px; background: #fafafa; border-left: 5px solid #3498db; border-radius: 4px; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; }
+        textarea { width: 100%; height: 100px; padding: 10px; margin-top: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; }
+        input[type="text"] { width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #27ae60; color: white; border: none; padding: 15px 30px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-right: 10px; transition: background 0.3s; }
+        button:hover { background-color: #219150; }
+        #emailBtn { background-color: #2980b9; display: none; }
+        #emailBtn:hover { background-color: #2471a3; }
+        .feedback { margin-top: 10px; padding: 10px; background-color: #e8f6f3; border: 1px solid #d4efdf; color: #145a32; display: none; }
+        .grade-box { margin-top: 30px; padding: 20px; background-color: #fdf2e9; border: 2px solid #e67e22; border-radius: 8px; display: none; text-align: center; }
+        .criteria-text { font-size: 0.9em; color: #666; font-style: italic; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Prov i Entreprenörskap & Företagsekonomi</h1>
+    <p>Detta prov baseras på Kapitel 1. Fyll i ditt namn och svara på frågorna. Del 1 är flervalsfrågor och Del 2 är skrivuppgifter.</p>
+    
+    <label><strong>Elevens Namn:</strong></label>
+    <input type="text" id="studentName" placeholder="För- och efternamn">
+
+    <h2>Del 1: Flervalsfrågor (10 poäng)</h2>
+    <p>Välj det alternativ som stämmer bäst.</p>
+
+    <div id="mc-container">
+        </div>
+
+    <h2>Del 2: Utredande frågor (Betygsgrundande E-A)</h2>
+    <p>Svara utförligt. Dina svar bedöms utifrån hur väl du redogör, diskuterar och nyanserar (enligt Skolverkets kriterier).</p>
+
+    <div class="question-box">
+        <h3>Fråga 11: Företagsformer</h3>
+        <p>Jämför företagsformerna <strong>Aktiebolag</strong> och <strong>Enskild firma</strong>. Vad skiljer dem åt gällande ägaransvar, insatskapital och juridisk status?</p>
+        <textarea id="q11"></textarea>
+        <div id="f11" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 12: Entreprenörskap</h3>
+        <p>Vad innebär begreppet "entreprenörskap"? Resonera kring skillnaden mellan att vara en företagare och en entreprenör, samt begreppet intraprenörskap.</p>
+        <textarea id="q12"></textarea>
+        <div id="f12" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 13: Konkurs och Avveckling</h3>
+        <p>Förklara vad en konkurs innebär för ett bolag och dess borgenärer. Hur skiljer sig det personliga ansvaret vid konkurs i ett Handelsbolag jämfört med ett Aktiebolag?</p>
+        <textarea id="q13"></textarea>
+        <div id="f13" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 14: Prissättning och Marknad</h3>
+        <p>Förklara hur priset på en vara bestäms på en fri marknad med hjälp av begreppen <strong>utbud</strong>, <strong>efterfrågan</strong> och <strong>jämviktspris</strong>.</p>
+        <textarea id="q14"></textarea>
+        <div id="f14" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 15: Samhällsekonomi</h3>
+        <p>Beskriv det ekonomiska kretsloppet. Vilken roll spelar företagen för den offentliga sektorn och hushållen?</p>
+        <textarea id="q15"></textarea>
+        <div id="f15" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 16: Serveringstillstånd & Alkohollagen</h3>
+        <p>Vilka är de viktigaste kraven för att en restaurang ska få ett stadigvarande serveringstillstånd? Nämn minst tre krav och varför dessa finns.</p>
+        <textarea id="q16"></textarea>
+        <div id="f16" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 17: Personalliggare</h3>
+        <p>Vad är en personalliggare, varför infördes lagen om personalliggare i restaurangbranschen och vad händer om den missköts?</p>
+        <textarea id="q17"></textarea>
+        <div id="f17" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 18: Att starta företag</h3>
+        <p>Redogör för processen att starta ett företag. Nämn de viktigaste stegen från idé till lansering (t.ex. affärsplan, registrering).</p>
+        <textarea id="q18"></textarea>
+        <div id="f18" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 19: Marknadsföring & Affärsidé</h3>
+        <p>Vad är en affärsplan och varför är den viktig vid uppstart? Koppla ditt svar till hur man hittar kunder (marknadsföring).</p>
+        <textarea id="q19"></textarea>
+        <div id="f19" class="feedback"></div>
+    </div>
+
+    <div class="question-box">
+        <h3>Fråga 20: Restaurangbranschens utveckling</h3>
+        <p>Hur har restaurangbranschen och synen på kockyrket förändrats från 1980-talet fram till idag? Ge exempel.</p>
+        <textarea id="q20"></textarea>
+        <div id="f20" class="feedback"></div>
+    </div>
+
+    <div class="grade-box" id="resultArea">
+        <h2 id="gradeHeader"></h2>
+        <p id="gradeDetails"></p>
+        <p><em>Obs: Detta är en automatisk bedömning baserad på nyckelord. Läraren gör den slutgiltiga bedömningen.</em></p>
+    </div>
+
+    <button onclick="gradeTest()">Rätta provet</button>
+    <button id="emailBtn" onclick="sendEmail()">Skicka resultat till läraren</button>
+
+</div>
+
+<script>
+    // DATA FÖR FLERVALSFRÅGOR
+    const mcQuestions = [
+        {
+            q: "Vad är den generella momssatsen (mervärdesskatt) på varor och tjänster i Sverige?",
+            options: ["6%", "10%", "12%", "20%", "25%", "30%"],
+            answer: 4 // index 4 = 25%
+        },
+        {
+            q: "Vad innebär det att en person är 'juridisk person' i företagssammanhang?",
+            options: [
+                "Att personen är utbildad jurist.",
+                "Att företaget kan teckna avtal och ha skulder som en egen person.",
+                "Att ägaren är personligt ansvarig för allt.",
+                "Att företaget ägs av staten.",
+                "Att företaget inte behöver betala skatt.",
+                "Att företaget har färre än 10 anställda."
+            ],
+            answer: 1
+        },
+        {
+            q: "Vilket är det lägsta tillåtna aktiekapitalet för att starta ett privat aktiebolag (2021)?",
+            options: ["10 000 kr", "25 000 kr", "50 000 kr", "100 000 kr", "500 000 kr", "Ingen gräns"],
+            answer: 1
+        },
+        {
+            q: "Vad utmärker ett 'Handelsbolag' gällande ägaransvar?",
+            options: [
+                "Ägarna har inget personligt ansvar.",
+                "Endast VD är ansvarig.",
+                "Bolagsmännen är personligt och solidariskt ansvariga.",
+                "Staten går in och täcker förluster.",
+                "Man ansvarar bara för sin egen insats.",
+                "Det krävs minst 10 ägare."
+            ],
+            answer: 2
+        },
+        {
+            q: "Vad är en 'personalliggare' inom restaurangbranschen?",
+            options: [
+                "En lista på gäster.",
+                "En bokföring av dagens försäljning.",
+                "En loggbok över vilka som är verksamma i lokalen varje dag.",
+                "Ett schema för nästa månad.",
+                "En lista på godkända leverantörer.",
+                "Ett receptregister."
+            ],
+            answer: 2
+        },
+        {
+            q: "Vilket påstående stämmer bäst in på 'Jämviktspris'?",
+            options: [
+                "Priset där staten bestämmer vad varan kostar.",
+                "Det lägsta priset en säljare kan acceptera.",
+                "Där utbud och efterfrågan möts.",
+                "Priset inklusive moms.",
+                "Priset vid rea.",
+                "Priset som konkurrenterna sätter."
+            ],
+            answer: 2
+        },
+        {
+            q: "Vad krävs enligt alkohollagen för att få servera alkohol?",
+            options: [
+                "Att man är minst 18 år gammal.",
+                "Att man har serveringstillstånd och lagar mat på plats.",
+                "Att man endast serverar öl.",
+                "Att man har öppet dygnet runt.",
+                "Att man har ordningsvakter vid dörren.",
+                "Att man är medlem i Visita."
+            ],
+            answer: 1
+        },
+        {
+            q: "Vad menas med 'Offentlig upphandling'?",
+            options: [
+                "När privatpersoner handlar på nätet.",
+                "När företag köper varor av varandra.",
+                "Processen när offentlig sektor köper varor/tjänster.",
+                "När ett företag går i konkurs.",
+                "En typ av rea i butiker.",
+                "När man anställer personal."
+            ],
+            answer: 2
+        },
+        {
+            q: "Vad är Bolagsverkets huvudsakliga uppgift?",
+            options: [
+                "Att driva in skatter.",
+                "Att ge bidrag till företag.",
+                "Att registrera företag och registerändringar.",
+                "Att utbilda entreprenörer.",
+                "Att sköta lönebetalningar.",
+                "Att kontrollera livsmedelshygien."
+            ],
+            answer: 2
+        },
+        {
+            q: "Vad kännetecknar en 'entreprenör' enligt läromedlet?",
+            options: [
+                "En person som undviker risker.",
+                "En person som endast förvaltar andras pengar.",
+                "En person som är kreativ, löser problem och förverkligar idéer.",
+                "En person som jobbar statligt.",
+                "En person som alltid går med vinst.",
+                "En person som har ärvt sitt företag."
+            ],
+            answer: 2
+        }
+    ];
+
+    // RENDER MC QUESTIONS
+    const mcContainer = document.getElementById('mc-container');
+    mcQuestions.forEach((item, index) => {
+        let html = `<div class="question-box"><h3>Fråga ${index + 1}</h3><p>${item.q}</p><div class="options">`;
+        item.options.forEach((opt, optIndex) => {
+            html += `<label><input type="radio" name="mc${index}" value="${optIndex}"> ${opt}</label>`;
+        });
+        html += `</div></div>`;
+        mcContainer.innerHTML += html;
+    });
+
+    // KEYWORDS FOR GRADING LOGIC (Simulerad AI-bedömning)
+    const essayCriteria = {
+        q11: ["juridisk person", "personligt ansvar", "25 000", "aktiekapital", "privat", "skulder", "risk", "ägare"],
+        q12: ["kreativitet", "risk", "förverkliga", "anställd", "idé", "drivkraft", "intraprenör", "utveckling"],
+        q13: ["betala", "skulder", "tingsrätt", "solidariskt", "personligt", "aktiebolag", "tillgångar", "borgenär"],
+        q14: ["utbud", "efterfrågan", "jämvikt", "korsas", "marknad", "konsument", "säljare", "pris"],
+        q15: ["kretslopp", "hushåll", "offentlig", "skatt", "lön", "bidrag", "service", "arbete"],
+        q16: ["20 år", "mat", "kök", "ekonomi", "lämplighet", "polisen", "kommunen", "kunskapsprov"],
+        q17: ["skatteverket", "svart", "arbetskraft", "kontroll", "böter", "inskriven", "närvaro", "fusk"],
+        q18: ["affärsplan", "budget", "skatteverket", "bolagsverket", "registrering", "f-skatt", "moms", "idé"],
+        q19: ["kunder", "målgrupp", "strategi", "ekonomi", "bank", "lån", "behov", "sälja"],
+        q20: ["status", "media", "tv", "låg", "hög", "utbildning", "kreativt", "hantverk"]
+    };
+
+    let totalScore = 0;
+    let finalGrade = "";
+    let essayFeedbackText = "";
+
+    function gradeTest() {
+        let name = document.getElementById('studentName').value;
+        if(name.trim() === "") { alert("Vänligen fyll i ditt namn först."); return; }
+
+        let mcScore = 0;
+        
+        // Grade MC
+        mcQuestions.forEach((item, index) => {
+            let selected = document.querySelector(`input[name="mc${index}"]:checked`);
+            if (selected && parseInt(selected.value) === item.answer) {
+                mcScore++;
+            }
+        });
+
+        // Grade Essays (Simplified Keyword Matching)
+        let essayScore = 0; // 0-20 points based on depth
+        let feedbackString = "";
+
+        for (let i = 11; i <= 20; i++) {
+            let ans = document.getElementById(`q${i}`).value.toLowerCase();
+            let keywords = essayCriteria[`q${i}`];
+            let hits = 0;
+            
+            keywords.forEach(word => {
+                if (ans.includes(word)) hits++;
+            });
+
+            let points = 0;
+            let feedback = "";
+            let wordCount = ans.split(" ").length;
+
+            // Enkel heuristik för bedömning
+            if (wordCount < 10) {
+                feedback = "Svaret är för kort. Utveckla.";
+                points = 0;
+            } else if (hits >= 2 && wordCount > 20) {
+                points = 1; // E-nivå
+                feedback = "Godkänt grundläggande svar (E-nivå).";
+            } 
+            
+            if (hits >= 4 && wordCount > 40) {
+                points = 2; // C-nivå
+                feedback = "Välgrundat svar med bra begrepp (C-nivå).";
+            }
+            if (hits >= 6 && wordCount > 70) {
+                points = 3; // A-nivå (bonus)
+                feedback = "Utförligt och nyanserat svar (A-nivå).";
+            }
+
+            essayScore += points;
+            
+            // Visa feedback
+            let fbDiv = document.getElementById(`f${i}`);
+            fbDiv.style.display = "block";
+            fbDiv.innerText = `Poäng: ${points}/3. ${feedback}`;
+            feedbackString += `Fråga ${i}: ${points}p - ${ans.substring(0, 50)}...\n`;
+        }
+
+        // Calculate Total Logic
+        // MC = 10p max
+        // Essays = 30p max (10 * 3)
+        // Total = 40p
+        
+        totalScore = mcScore + essayScore;
+
+        if (totalScore < 15) finalGrade = "F";
+        else if (totalScore < 22) finalGrade = "E";
+        else if (totalScore < 28) finalGrade = "D";
+        else if (totalScore < 34) finalGrade = "C";
+        else if (totalScore < 38) finalGrade = "B";
+        else finalGrade = "A";
+
+        // Display Result
+        let resultArea = document.getElementById('resultArea');
+        resultArea.style.display = "block";
+        document.getElementById('gradeHeader').innerText = `Preliminärt Betyg: ${finalGrade}`;
+        document.getElementById('gradeDetails').innerText = `
+            Flervalsfrågor: ${mcScore}/10 rätt.
+            Frisvarsfrågor (analys): ${essayScore}/30 poäng.
+            Totalt: ${totalScore}/40 poäng.
+        `;
+
+        // Show Email Button
+        document.getElementById('emailBtn').style.display = "inline-block";
+        
+        // Scroll to result
+        resultArea.scrollIntoView({behavior: "smooth"});
+    }
+
+    function sendEmail() {
+        let name = document.getElementById('studentName').value;
+        let body = `Resultat för ${name}\n\n`;
+        body += `Preliminärt Betyg: ${finalGrade}\n`;
+        body += `Total Poäng: ${totalScore}\n\n`;
+        
+        body += "--- SVAR ---\n";
+        
+        // Add MC answers
+        body += "DEL 1: Flervalsresultat finns i poängsumman.\n\n";
+
+        // Add Essay answers
+        for (let i = 11; i <= 20; i++) {
+            let ans = document.getElementById(`q${i}`).value;
+            body += `Fråga ${i}: ${ans}\n\n`;
+        }
+
+        let mailtoLink = `mailto:tbbn02@gmail.com?subject=Provresultat: ${name}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoLink;
+    }
+</script>
+
+</body>
+</html>
